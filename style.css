@@ -1,21 +1,64 @@
+/* ===========================================
+   Shared Utilities & Design Tokens
+   =========================================== */
+
+:root {
+  --font-primary: 'Comic Sans MS', cursive, sans-serif;
+  --color-text: #4b3b07;
+  --color-accent: #a05f00;
+  --spacing-base: 40px;
+  --wiggle-deg: 5deg;
+  --wiggle-duration: 1s;
+}
+
+/* Shared wiggle animation (reused by h1 and .mouse-pic) */
+@keyframes wiggle {
+  from { transform: rotate(calc(-1 * var(--wiggle-deg))); }
+  to { transform: rotate(var(--wiggle-deg)); }
+}
+
+@keyframes bounce {
+  from { transform: translateY(0); }
+  to { transform: translateY(-10px); }
+}
+
+@keyframes rainbow {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 100% 50%; }
+}
+
+/* ===========================================
+   Base Styles
+   =========================================== */
+
 body {
   background: linear-gradient(45deg, hotpink, yellow, cyan, lime);
-  font-family: 'Comic Sans MS', cursive, sans-serif;
+  font-family: var(--font-primary);
   text-align: center;
-  padding: 50px;
+  color: var(--color-text);
+  padding: var(--spacing-base);
   animation: rainbow 5s infinite alternate;
-
-  /* Cheese cursor flex 🧀🖱️ */
   cursor: url('cheese-cursor.png'), auto;
 }
 
 h1 {
-  font-size: 60px;
+  font-size: 3rem;
   color: red;
   text-shadow: 2px 2px 5px black;
-  margin-bottom: 30px;
-  animation: wiggle 1s infinite alternate;
+  margin-bottom: 20px;
+  animation: wiggle var(--wiggle-duration) infinite alternate;
 }
+
+p {
+  font-size: 1.5rem;
+  margin-top: 30px;
+  color: var(--color-accent);
+  font-weight: bold;
+}
+
+/* ===========================================
+   Components
+   =========================================== */
 
 .mouse-pic {
   width: 300px;
@@ -24,7 +67,7 @@ h1 {
   border-radius: 50%;
   box-shadow: 0 0 30px #000;
   margin-bottom: 20px;
-  transform: rotate(-5deg);
+  animation: wiggle var(--wiggle-duration) infinite alternate;
   transition: transform 0.2s;
 }
 
@@ -40,19 +83,4 @@ button {
   border-radius: 20px;
   cursor: pointer;
   animation: bounce 0.5s infinite alternate;
-}
-
-@keyframes wiggle {
-  from { transform: rotate(-3deg); }
-  to { transform: rotate(3deg); }
-}
-
-@keyframes bounce {
-  from { transform: translateY(0); }
-  to { transform: translateY(-10px); }
-}
-
-@keyframes rainbow {
-  0% { background-position: 0% 50%; }
-  100% { background-position: 100% 50%; }
 }
